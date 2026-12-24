@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { getCartCount } from '../utils/cart';
-import { productData } from '../data/ProductData';
+import { productData } from '../Data/ProductData';
 import './Navbar.css';
 
 function Navbar() {
