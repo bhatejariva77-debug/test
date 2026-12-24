@@ -87,27 +87,19 @@ function openProduct(id) {
     <header className="furniro-header">
 
       {/* LOGO */}
-      <Link to="/" className="furniro-logo">
+<Link to="/" className="furniro-logo">
+  <img
+    src="https://furniro.archisacademy.com/assets/logo-eeab7dd6.svg"
+    alt="Furniro Logo"
+    width="120"
+    height="45"
+  />
+  <span>Furniro</span>
+</Link>
 
-        <svg viewBox="0 0 32 32" width="32" height="32">
-          <path
-            d="M16 2 L30 28 H2 Z"
-            fill="none"
-            stroke="black"
-            strokeWidth="2.5"
-          />
+        
 
-          <path
-            d="M16 11 L23 25 H9 Z"
-            fill="none"
-            stroke="black"
-            strokeWidth="2"
-          />
-        </svg>
-
-        <span>Furniro</span>
-
-      </Link>
+  
 
       {/* NAVIGATION */}
       <nav className="furniro-nav">

@@ -26,14 +26,20 @@
   gap: 8px;
   text-decoration: none;
   color: #000000;
+}
+
+.furniro-logo img {
+  width: 120px;
+  height: 45px;
+  object-fit: contain;
+}
+
+.furniro-logo span {
   font-size: 30px;
   font-weight: 700;
   letter-spacing: 1px;
-}
-
-.furniro-logo svg {
-  width: 32px;
-  height: 32px;
+  color: #000000;
+  font-family: Georgia, serif;
 }
 
 /* ==============================
