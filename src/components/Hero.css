@@ -1,0 +1,71 @@
+
+.hero-section {
+  width: 100%;
+  min-height: 650px;
+
+  background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=80');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 40px 6%;
+}
+.hero-card {
+  width: 480px;
+  background: #fff3e3;
+  padding: 55px 40px;
+}
+
+.hero-label {
+  color: #333;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.hero-card h1 {
+  color: #b88e2f;
+  font-size: 42px;
+  line-height: 1.25;
+  margin: 15px 0;
+}
+
+.hero-text {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.hero-btn {
+  background: #b88e2f;
+  color: white;
+  border: none;
+  padding: 20px 45px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.hero-btn:hover {
+  background: #a47d25;
+}
+
+@media (max-width: 600px) {
+  .hero-section {
+    min-height: 550px;
+    padding: 20px;
+  }
+
+  .hero-card {
+    width: 100%;
+    padding: 30px 22px;
+  }
+
+  .hero-card h1 {
+    font-size: 32px;
+  }
+}

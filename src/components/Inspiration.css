@@ -1,0 +1,56 @@
+
+.inspiration-section {
+  width: 100%;
+  min-height: 600px;
+  background: #fcf8f3;
+  padding: 60px 5%;
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.inspiration-text {
+  flex: 1;
+}
+
+.inspiration-text h2 {
+  font-size: 40px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.inspiration-text p {
+  color: #666;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.inspiration-text button {
+  background: #b88e2f;
+  color: white;
+  border: none;
+  padding: 15px 35px;
+  cursor: pointer;
+}
+
+.inspiration-image {
+  flex: 1.4;
+}
+
+.inspiration-image img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .inspiration-section {
+    flex-direction: column;
+  }
+
+  .inspiration-image {
+    width: 100%;
+  }
+}

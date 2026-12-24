@@ -1,0 +1,286 @@
+
+/* ==============================
+   FURNIRO NAVBAR
+============================== */
+
+.furniro-header {
+  width: 100%;
+  min-height: 85px;
+  padding: 15px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  position: relative;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* ==============================
+   LOGO
+============================== */
+
+.furniro-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #000000;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.furniro-logo svg {
+  width: 32px;
+  height: 32px;
+}
+
+/* ==============================
+   NAVIGATION
+============================== */
+
+.furniro-nav {
+  display: flex;
+  align-items: center;
+  gap: 55px;
+}
+
+.furniro-nav a {
+  text-decoration: none;
+  color: #000000;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.furniro-nav a:hover {
+  color: #b88e2f;
+}
+
+/* ==============================
+   HEADER ICONS
+============================== */
+
+.furniro-icons {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.furniro-icons button {
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.furniro-icons button svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: #000000;
+  stroke-width: 1.5;
+}
+
+/* ==============================
+   WISHLIST AND CART LINKS
+============================== */
+
+.wishlist-link,
+.cart-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #000000;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.wishlist-link:hover,
+.cart-link:hover {
+  color: #b88e2f;
+}
+
+.wishlist-icon-wrapper,
+.cart-icon-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wishlist-icon-wrapper svg,
+.cart-icon-wrapper svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+/* ==============================
+   WISHLIST COUNT BADGE
+============================== */
+
+.wishlist-count-badge {
+  position: absolute;
+  top: -10px;
+  right: -11px;
+  min-width: 20px;
+  height: 20px;
+  padding: 2px 5px;
+  border-radius: 50%;
+  background-color: #b88e2f;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==============================
+   CART COUNT BADGE
+============================== */
+
+.cart-count-badge {
+  position: absolute;
+  top: -10px;
+  right: -11px;
+  min-width: 20px;
+  height: 20px;
+  padding: 2px 5px;
+  border-radius: 50%;
+  background-color: #b88e2f;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==============================
+   TABLET RESPONSIVE
+============================== */
+
+@media (max-width: 992px) {
+
+  .furniro-header {
+    padding: 15px 3%;
+  }
+
+  .furniro-nav {
+    gap: 25px;
+  }
+
+  .furniro-icons {
+    gap: 18px;
+  }
+
+  .furniro-logo {
+    font-size: 25px;
+  }
+
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+
+  .furniro-header {
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 4%;
+  }
+
+  .furniro-logo {
+    font-size: 24px;
+  }
+
+  .furniro-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 25px;
+  }
+
+  .furniro-nav a {
+    font-size: 14px;
+  }
+
+  .furniro-icons {
+    gap: 15px;
+  }
+
+}
+
+/*  SMALL MOBILE */
+
+@media (max-width: 400px) {
+
+  .furniro-nav {
+    gap: 15px;
+  }
+
+  .furniro-nav a {
+    font-size: 12px;
+  }
+
+  .furniro-icons {
+    gap: 12px;
+  }
+
+  .furniro-logo {
+    font-size: 21px;
+  }
+
+}
+
+
+/* search bar */
+.navbar-search-box {
+  position: absolute;
+  top: 100%;
+  right: 5%;
+  width: 350px;
+  max-width: 90vw;
+  padding: 18px;
+  background: white;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+  z-index: 2000;
+}
+
+.navbar-search-box input {
+  width: 80%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  outline: none;
+}
+
+.navbar-search-results {
+  margin-top: 12px;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.navbar-search-results button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: white;
+  text-align: left;
+  cursor: pointer;
+}
+
+.navbar-search-results button:hover {
+  background: #faf6ed;
+  color: #b88e2f;
+}
