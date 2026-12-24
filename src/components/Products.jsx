@@ -1,12 +1,17 @@
 
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { productData } from '../data/ProductData';
+import { productData } from '../data/ProductData.jsx';
 import { addToCart } from '../utils/cart';
 import './Products.css';
 
 function Products() {
   const [wishlist, setWishlist] = useState([]);
+  // add
+console.log("Products count:", productData.length);
+console.log("Products:", productData.map(p => p.name));
+console.log("Product names:", productData.map(p => p.name));
+console.log("Current file:", import.meta.url);
 
   // Load wishlist
   useEffect(() => {
