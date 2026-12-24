@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import { productData } from "../data/ProductData";
+import { productData } from "../Data/ProductData";
 import { addToCart } from "../utils/cart";
 import "./ProductDetails.css";
 
