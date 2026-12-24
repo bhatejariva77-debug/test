@@ -2,10 +2,11 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { getCartCount } from '../utils/cart';
-import { productData } from '../Data/ProductData';
+import { productData } from '../data/ProductData';
 import './Navbar.css';
 
 function Navbar() {
+
 
   const [cartCount, setCartCount] = useState(0);
   const [wishlistCount, setWishlistCount] = useState(0);
@@ -17,7 +18,7 @@ function Navbar() {
 
 const filteredProducts = searchTerm.trim()
     ? productData.filter((product) =>
-        `${product.name} ${product.category || ''}`
+        `${product.name} ${product.categoryS || ''}`
           .toLowerCase()
           .includes(searchTerm.trim().toLowerCase())
       )
