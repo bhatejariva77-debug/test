@@ -546,3 +546,33 @@
     flex-wrap: wrap;
   }
 }
+
+/* images css */
+/* WISHLIST GRID FIX */
+
+.wishlist-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  margin: 0;
+}
+
+.wishlist-grid > div {
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+}
+
+/* TABLET */
+@media (max-width: 991px) {
+  .wishlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+@media (max-width: 575px) {
+  .wishlist-grid {
+    grid-template-columns: 1fr;
+  }
+}

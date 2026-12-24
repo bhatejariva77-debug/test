@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { addToCart } from '../utils/cart';
-import "./Wishlist.css";
+import './Wishlist.css';
 
 function Wishlist() {
 
@@ -12,7 +12,6 @@ function Wishlist() {
   useEffect(() => {
 
     function loadWishlist() {
-
       const savedWishlist = JSON.parse(
         localStorage.getItem('furniroWishlist') || '[]'
       );
@@ -58,93 +57,191 @@ function Wishlist() {
 
   return (
 
-    <div className="container py-5">
+    <div className="wishlist-page">
 
-      <h2 className="text-center mb-5">
-        My Wishlist
-      </h2>
+      {/* BANNER */}
+      <section className="wishlist-banner">
 
-      {wishlist.length === 0 ? (
+        <div className="wishlist-banner-content">
 
-        <div className="text-center py-5">
+          <div className="wishlist-banner-heart">♡</div>
 
-          <h4>Your Wishlist is Empty</h4> 
+          <h1>My Wishlist</h1>
 
-          <p>Save your favourite products here.</p>
-
-          <Link to="/" className="btn btn-dark mt-3">
-            Continue Shopping
-          </Link>
+          <p>
+            Home <span>/</span> Wishlist
+          </p>
 
         </div>
 
-      ) : (
+      </section>
 
-        <div className="row g-4">
+      {/* MAIN CONTAINER */}
+      <div className="container wishlist-container">
 
-          {wishlist.map((product) => (
+        {wishlist.length === 0 ? (
 
-            <div className="col-md-6 col-lg-3" key={product.id}>
+          <div className="wishlist-empty">
 
-              <div className="card h-100 shadow-sm">
+            <div className="wishlist-empty-heart">♡</div>
 
-                <Link to={`/product/${product.id}`}>
+            <h3>Your Wishlist is Empty</h3>
 
-                  <img
-                    src={product.image}
-                    className="card-img-top"
-                    alt={product.name}
-                    style={{
-                      height: '230px',
-                      objectFit: 'cover'
-                    }}
-                  />
+            <p>
+              Save your favourite furniture pieces
+              and find them here whenever you need.
+            </p>
 
-                </Link>
+            <Link to="/" className="wishlist-shop-btn">
+              Continue Shopping →
+            </Link>
 
-                <div className="card-body">
+          </div>
 
-                  <h5>{product.name}</h5>
+        ) : (
 
-                  <p className="text-muted">
-                    {product.category}
-                  </p>
+          <>
 
-                  <h6>
-                    ₹{product.price?.toLocaleString('en-IN')}
-                  </h6>
+            {/* HEADING */}
+            <div className="wishlist-heading">
 
-                  {product.selectedColor && (
-                    <p>
-                      Selected Color: {product.selectedColor}
-                    </p>
-                  )}
+              <div>
 
-                  <button
-                    className="btn btn-dark btn-sm me-2 mb-2"
-                    onClick={() => handleAddToCart(product)}
-                  >
-                    Add To Cart
-                  </button>
-
-                  <button
-                    className="btn btn-outline-danger btn-sm mb-2"
-                    onClick={() => removeWishlist(product.id)}
-                  >
-                    Remove ♥
-                  </button>
-
+                <div className="wishlist-eyebrow">
+                  YOUR FAVOURITES
                 </div>
+
+                <h2>My Wishlist</h2>
+
+                <p className="wishlist-subtitle">
+                  All your favourite products in one place.
+                </p>
+
+              </div>
+
+              <div className="wishlist-count">
+
+                <span>{wishlist.length}</span>
+
+                <small>Products</small>
 
               </div>
 
             </div>
 
-          ))}
+            {/* PRODUCT GRID */}
+            <div className="row wishlist-grid">
 
-        </div>
+              {wishlist.map((product) => (
 
-      )}
+                <div
+                  className="col-12 col-sm-6 col-lg-4 col-xl-3"
+                  key={product.id}
+                >
+
+                  <div className="wishlist-card">
+
+                    {/* IMAGE */}
+                    <div className="wishlist-image-wrapper">
+
+                      <Link to={`/product/${product.id}`}>
+
+                        <img
+                          src={product.image}
+                          alt={product.name}
+                          className="wishlist-image"
+                        />
+
+                      </Link>
+
+                      <div className="wishlist-image-label">
+                        FAVOURITE
+                      </div>
+
+                      <button
+                        className="wishlist-remove-icon"
+                        onClick={() => removeWishlist(product.id)}
+                        title="Remove from wishlist"
+                      >
+                        ♥
+                      </button>
+
+                    </div>
+
+                    {/* CARD BODY */}
+                    <div className="wishlist-card-body">
+
+                      <p className="wishlist-product-category">
+                        {product.category}
+                      </p>
+
+                      <Link
+                        to={`/product/${product.id}`}
+                        className="wishlist-product-name"
+                      >
+                        {product.name}
+                      </Link>
+
+                      {/* PRICE */}
+                      <div className="wishlist-price-row">
+
+                        <strong>
+                          ₹{product.price?.toLocaleString('en-IN')}
+                        </strong>
+
+                        {product.oldPrice && (
+                          <del>
+                            ₹{product.oldPrice.toLocaleString('en-IN')}
+                          </del>
+                        )}
+
+                      </div>
+
+                      {/* SELECTED COLOR */}
+                      {product.selectedColor && (
+
+                        <p className="wishlist-selected-color">
+                          Selected Color:
+                          {' '}
+                          <strong>{product.selectedColor}</strong>
+                        </p>
+
+                      )}
+
+                      {/* BUTTONS */}
+                      <div className="wishlist-card-actions">
+
+                        <button
+                          className="wishlist-add-btn"
+                          onClick={() => handleAddToCart(product)}
+                        >
+                          Add To Cart <span>+</span>
+                        </button>
+
+                        <button
+                          className="wishlist-remove-btn"
+                          onClick={() => removeWishlist(product.id)}
+                        >
+                          Remove
+                        </button>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              ))}
+
+            </div>
+
+          </>
+
+        )}
+
+      </div>
 
     </div>
 
