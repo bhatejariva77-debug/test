@@ -7,6 +7,7 @@ import './Wishlist.css';
 function Wishlist() {
 
   const [wishlist, setWishlist] = useState([]);
+  const [productToRemove, setProductToRemove] = useState(null);
 
   // Load Wishlist Products
   useEffect(() => {
@@ -45,6 +46,14 @@ function Wishlist() {
 
     window.dispatchEvent(new Event('wishlistUpdated'));
   }
+
+//confirmation 
+  function confirmRemove() {
+  if (!productToRemove) return;
+
+  removeWishlist(productToRemove.id);
+  setProductToRemove(null);
+}
 
   // Add Product To Cart
   function handleAddToCart(product) {
@@ -95,7 +104,7 @@ function Wishlist() {
             <Link to="/" className="wishlist-shop-btn">
               Continue Shopping →
             </Link>
-
+             
           </div>
 
         ) : (
@@ -158,13 +167,13 @@ function Wishlist() {
                         FAVOURITE
                       </div>
 
-                      <button
-                        className="wishlist-remove-icon"
-                        onClick={() => removeWishlist(product.id)}
-                        title="Remove from wishlist"
-                      >
-                        ♥
-                      </button>
+                     <button
+  className="wishlist-remove-icon"
+  onClick={() => setProductToRemove(product)}
+  title="Remove from wishlist"
+>
+  ♥
+</button>
 
                     </div>
 
@@ -219,12 +228,12 @@ function Wishlist() {
                         </button>
 
                         <button
-                          className="wishlist-remove-btn"
-                          onClick={() => removeWishlist(product.id)}
-                        >
-                          Remove
-                        </button>
-
+  className="wishlist-remove-btn"
+  onClick={() => setProductToRemove(product)}
+>
+  Remove
+</button>
+                        
                       </div>
 
                     </div>
@@ -242,6 +251,49 @@ function Wishlist() {
         )}
 
       </div>
+
+{/* REMOVE CONFIRMATION POPUP */}
+{productToRemove && (
+
+  <div className="wishlist-modal-overlay">
+
+    <div className="wishlist-confirm-modal">
+
+      <div className="wishlist-modal-icon">
+        ♥
+      </div>
+
+      <h3>Remove Item?</h3>
+
+      <p>
+        Are you sure you want to remove
+        <strong> {productToRemove.name} </strong>
+        from your wishlist?
+      </p>
+
+      <div className="wishlist-modal-actions">
+
+        <button
+          className="wishlist-cancel-btn"
+          onClick={() => setProductToRemove(null)}
+        >
+          No, Keep It
+        </button>
+
+        <button
+          className="wishlist-confirm-btn"
+          onClick={confirmRemove}
+        >
+          Yes, Remove
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+)}
 
     </div>
 
