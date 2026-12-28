@@ -190,7 +190,6 @@ function Navbar() {
           </Link>
 
         </div>
-ss
 
       </nav>
 
