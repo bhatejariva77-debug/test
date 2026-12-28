@@ -150,46 +150,86 @@ function Navbar() {
 
 {/* additional options */}
 
-        {/* MOBILE MENU EXTRA OPTIONS */}
-        <div className="mobile-menu-actions">
 
-          <Link to="/profile" onClick={closeMenu}>
-            <span>♙</span>
-            Profile
-          </Link>
+{/* MOBILE MENU ACTIONS */}
 
-          <button
-            type="button"
-            onClick={() => {
-              setSearchOpen(true);
-              setMenuOpen(false);
-            }}
-          >
-            <span>⌕</span>
-            Search
-          </button>
+<div className="mobile-menu-actions">
 
-          <Link to="/wishlist" onClick={closeMenu}>
-            <span>♡</span>
-            Wishlist
-            {wishlistCount > 0 && (
-              <span className="mobile-menu-count">
-                {wishlistCount}
-              </span>
-            )}
-          </Link>
+  {/* PROFILE */}
+  <button
+    type="button"
+    onClick={() => setProfileOpen(!profileOpen)}
+  >
+    <span>♙</span>
+    Profile
+    <span className="mobile-arrow">
+      {profileOpen ? '−' : '+'}
+    </span>
+  </button>
 
-          <Link to="/cart" onClick={closeMenu}>
-            <span>🛒</span>
-            Cart
-            {cartCount > 0 && (
-              <span className="mobile-menu-count">
-                {cartCount}
-              </span>
-            )}
-          </Link>
+  {profileOpen && (
+    <div className="mobile-submenu">
 
-        </div>
+      <Link to="/login" onClick={() => {
+        closeMenu();
+        setProfileOpen(false);
+      }}>
+        Login / Sign Up
+      </Link>
+
+      <Link to="/profile" onClick={() => {
+        closeMenu();
+        setProfileOpen(false);
+      }}>
+        My Profile
+      </Link>
+
+      <Link to="/orders" onClick={() => {
+        closeMenu();
+        setProfileOpen(false);
+      }}>
+        My Orders
+      </Link>
+
+    </div>
+  )}
+
+  {/* SEARCH */}
+  <button
+    type="button"
+    onClick={() => {
+      setSearchOpen(true);
+      setMenuOpen(false);
+    }}
+  >
+    <span>⌕</span>
+    Search
+  </button>
+
+  {/* WISHLIST */}
+  <Link to="/wishlist" onClick={closeMenu}>
+    <span>♡</span>
+    Wishlist
+    {wishlistCount > 0 && (
+      <span className="mobile-menu-count">
+        {wishlistCount}
+      </span>
+    )}
+  </Link>
+
+  {/* CART */}
+  <Link to="/cart" onClick={closeMenu}>
+    <span>🛒</span>
+    Cart
+    {cartCount > 0 && (
+      <span className="mobile-menu-count">
+        {cartCount}
+      </span>
+    )}
+  </Link>
+
+</div>
+
 
       </nav>
 

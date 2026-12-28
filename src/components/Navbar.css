@@ -618,3 +618,97 @@
   }
 
 }
+/* new edit */
+/* HIDE HEADER ICONS ON MOBILE */
+
+@media (max-width: 768px) {
+
+  .furniro-icons {
+    display: none !important;
+  }
+
+  .furniro-menu-toggle {
+    display: flex;
+  }
+
+}
+
+/* menu visibility */
+@media (max-width: 768px) {
+
+  .furniro-nav.menu-open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-menu-actions {
+    display: flex;
+    flex-direction: column;
+  }
+
+}
+/* mobile media => hanburger */
+
+
+@media (max-width: 768px) {
+
+  /* Hide old header icons */
+  .furniro-icons {
+    display: none !important;
+  }
+
+  /* Mobile menu actions */
+  .mobile-menu-actions {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+  }
+
+  .mobile-menu-actions a,
+  .mobile-menu-actions button {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    padding: 14px 12px;
+    border: none;
+    border-bottom: 1px solid #eee;
+    background: transparent;
+    color: #333;
+    text-decoration: none;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .mobile-menu-actions a:hover,
+  .mobile-menu-actions button:hover {
+    background: #f6e8e8;
+    color: #b88e2f;
+  }
+
+  .mobile-arrow {
+    margin-left: auto;
+  }
+
+  .mobile-menu-count {
+    margin-left: auto;
+    background: #b88e2f;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 50%;
+    font-size: 12px;
+  }
+
+  .mobile-submenu {
+    padding-left: 35px;
+    background: #faf7f5;
+  }
+
+  .mobile-submenu a {
+    font-size: 14px;
+  }
+}
