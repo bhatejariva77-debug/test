@@ -247,59 +247,69 @@ function ProductDetails() {
             {product.description}
           </p>
 
-          {/* COLOR SELECTION */}
-          <div className="color-selection">
+          
+{/* COLOR SELECTION */}
+<div className="color-selection">
 
-            <h4>Select Color</h4>
+  <h4>Select Color</h4>
 
-            <div className="color-options">
+  <div className="color-options">
 
-              {productColors.length > 0 ? (
+    {productColors.length > 0 ? (
 
-                productColors.map((color, index) => {
+      productColors.map((color, index) => {
 
-                  const colorName =
-                    typeof color === "string"
-                      ? color
-                      : color.name;
+        const colorName =
+          typeof color === "string"
+            ? color
+            : color.name;
 
-                  return (
+        const isSelected = selectedColor === colorName;
 
-                    <button
-                      key={index}
-                      type="button"
-                      className={
-                        selectedColor === colorName
-                          ? "selected-color"
-                          : ""
-                      }
-                      onClick={() => {
-                        setSelectedColor(colorName);
-                        setCartMessage("");
-                      }}
-                    >
-                      {colorName}
-                    </button>
+        const bgColor = {
+          Brown: "#A47545",
+          Black: "#222222",
+          Cream: "#F5E6C8"
+        }[colorName] || colorName.toLowerCase();
 
-                  );
+        return (
+          <button
+            key={index}
+            type="button"
+            className={isSelected ? "selected-color" : ""}
+            style={{
+              backgroundColor: isSelected ? bgColor : "#ffffff",
+              color: isSelected
+                ? (colorName === "Cream" ? "#333333" : "#ffffff")
+                : "#333333",
+              border: "1px solid #b88e2f"
+            }}
+            onClick={() => {
+              setSelectedColor(colorName);
+              setCartMessage("");
+            }}
+          >
+            {colorName}
+          </button>
+        );
 
-                })
+      })
 
-              ) : (
+    ) : (
 
-                <p>No colors available</p>
+      <p>No colors available</p>
 
-              )}
+    )}
 
-            </div>
+  </div>
 
-            {selectedColor && (
-              <p className="selected-color-text">
-                Selected Color: {selectedColor}
-              </p>
-            )}
+  {selectedColor && (
+    <p className="selected-color-text">
+      Selected Color: {selectedColor}
+    </p>
+  )}
 
-          </div>
+</div>
 
           {/* QUANTITY */}
           <div className="quantity-section">
