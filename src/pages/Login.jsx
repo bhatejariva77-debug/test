@@ -6,7 +6,7 @@ import './Login.css';
 function Login() {
 
   const [isSignup, setIsSignup] = useState(false);
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState({S
     name: '',
     email: '',
     password: ''
@@ -19,15 +19,39 @@ function Login() {
     });
   }
 
-  function handleSubmit(e) {
-    e.preventDefault();
+const handleSubmit = (e) => {
+  e.preventDefault();
 
-    alert(
-      isSignup
-        ? 'Sign Up form submitted!'
-        : 'Login form submitted!'
+  if (isSignup) {
+
+    const user = {
+      name: formData.name,
+      email: formData.email
+    };
+
+    localStorage.setItem(
+      'furniroUser',
+      JSON.stringify(user)
     );
+
+    swal({
+      title: "Account Created!",
+      text: `Welcome to Furniro, ${formData.name}!`,
+      icon: "success",
+      button: "Continue"
+    });
+
+  } else {
+
+    swal({
+      title: "Welcome Back!",
+      text: "Login form submitted successfully!",
+      icon: "success",
+      button: "Continue"
+    });
+
   }
+};
 
   return (
 
