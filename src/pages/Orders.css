@@ -1,0 +1,103 @@
+
+.orders-page {
+  width: 100%;
+  background: #faf9f6;
+  min-height: 550px;
+  padding-bottom: 70px;
+}
+
+.orders-banner {
+  background: #f6e8e8;
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.orders-banner h1 {
+  font-size: 38px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.orders-banner p {
+  color: #777;
+  font-size: 16px;
+  margin: 0;
+}
+
+.orders-container {
+  padding-top: 55px;
+}
+
+.orders-card {
+  background: #fff;
+  max-width: 750px;
+  margin: auto;
+  padding: 55px 30px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+}
+
+.orders-empty-icon {
+  width: 85px;
+  height: 85px;
+  background: #f6e8e8;
+  color: #b88e2f;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 25px;
+  font-size: 40px;
+}
+
+.orders-card h2 {
+  font-size: 27px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.orders-card p {
+  max-width: 470px;
+  margin: 0 auto 28px;
+  color: #777;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.orders-shop-btn {
+  display: inline-block;
+  background: #b88e2f;
+  color: #fff;
+  padding: 14px 30px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.orders-shop-btn:hover {
+  background: #967022;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 576px) {
+  .orders-banner {
+    padding: 40px 15px;
+  }
+
+  .orders-banner h1 {
+    font-size: 30px;
+  }
+
+  .orders-container {
+    padding-top: 30px;
+  }
+
+  .orders-card {
+    padding: 40px 20px;
+  }
+}

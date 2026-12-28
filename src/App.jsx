@@ -13,6 +13,7 @@ import NetworkGuard from './components/NetworkGuard'
 import ProductDetails from './pages/ProductDetails.jsx';
 import Cart from './pages/Cart.jsx';
 import Login from './pages/Login.jsx';
+import './Orders.css';ssss
 
 
 
@@ -92,17 +93,25 @@ function Profile() {
   );
 }
 
-// ORDERS PAGE
+
 function Orders() {
   return (
-    <>
-      <Navbar />
-      <div className="container py-5">
-        <h2>My Orders</h2>
-        <p>Your orders will appear here.</p>
+    <div className="orders-page">
+
+      <div className="orders-heading">
+        <h1>My Orders</h1>
+        <p>Manage and track your orders</p>
       </div>
-      <Footer />
-    </>
+
+      <div className="container orders-content">
+        <div className="orders-empty-card">
+          <div className="orders-icon">▤</div>
+          <h3>Your Orders</h3>
+          <p>Your orders will appear here.</p>
+        </div>
+      </div>
+
+    </div>
   );
 }
 
