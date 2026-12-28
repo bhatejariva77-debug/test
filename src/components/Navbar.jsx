@@ -7,24 +7,27 @@ import './Navbar.css';
 
 function Navbar() {
 
-
   const [cartCount, setCartCount] = useState(0);
   const [wishlistCount, setWishlistCount] = useState(0);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
 
+  // MOBILE MENU STATE
+  const [menuOpen, setMenuOpen] = useState(false);
+
   const navigate = useNavigate();
   const location = useLocation();
 
-const filteredProducts = searchTerm.trim()
+  // SEARCH FILTER
+  const filteredProducts = searchTerm.trim()
     ? productData.filter((product) =>
-        `${product.name} ${product.categoryS || ''}`
+        `${product.name} ${product.category || ''}`
           .toLowerCase()
           .includes(searchTerm.trim().toLowerCase())
       )
     : [];
 
-  // Update Cart and Wishlist Counts
+  // UPDATE CART AND WISHLIST COUNTS
   useEffect(() => {
 
     function updateCounts() {
@@ -53,15 +56,26 @@ const filteredProducts = searchTerm.trim()
 
   }, []);
 
-// Open Product Details
-function openProduct(id) {
-  navigate(`/product/${id}`);
-  setSearchOpen(false);
-  setSearchTerm('');
-}
+  // CLOSE MOBILE MENU
+  function closeMenu() {
+    setMenuOpen(false);
+  }
 
-  // Shop Navigation
+  // OPEN PRODUCT DETAILS
+  function openProduct(id) {
+
+    navigate(`/product/${id}`);
+
+    setSearchOpen(false);
+    setSearchTerm('');
+    setMenuOpen(false);
+
+  }
+
+  // SHOP NAVIGATION
   function goToShop() {
+
+    closeMenu();
 
     if (location.pathname !== '/') {
 
@@ -88,24 +102,32 @@ function openProduct(id) {
     <header className="furniro-header">
 
       {/* LOGO */}
-<Link to="/" className="furniro-logo">
-  <img
-    src="https://furniro.archisacademy.com/assets/logo-eeab7dd6.svg"
-    alt="Furniro Logo"
-    width="120"
-    height="45"
-  />
-  <span>Furniro</span>
-</Link>
 
-        
+      <Link
+        to="/"
+        className="furniro-logo"
+        onClick={closeMenu}
+      >
 
-  
+        <img
+          src="https://furniro.archisacademy.com/assets/logo-eeab7dd6.svg"
+          alt="Furniro Logo"
+          width="120"
+          height="45"
+        />
+
+        <span>Furniro</span>
+
+      </Link>
+
 
       {/* NAVIGATION */}
-      <nav className="furniro-nav">
 
-        <Link to="/">Home</Link>
+      <nav className={`furniro-nav ${menuOpen ? 'menu-open' : ''}`}>
+
+        <Link to="/" onClick={closeMenu}>
+          Home
+        </Link>
 
         <a
           href="#shop"
@@ -117,36 +139,54 @@ function openProduct(id) {
           Shop
         </a>
 
-        <Link to="/about">About</Link>
+        <Link to="/about" onClick={closeMenu}>
+          About
+        </Link>
 
-        <Link to="/contact">Contact</Link>
+        <Link to="/contact" onClick={closeMenu}>
+          Contact
+        </Link>
 
       </nav>
 
+
       {/* HEADER ICONS */}
+
       <div className="furniro-icons">
 
         {/* PROFILE */}
+
         <button type="button" aria-label="Profile">
+
           <svg viewBox="0 0 24 24">
             <circle cx="12" cy="8" r="4" />
             <path d="M4 21c0-4 3.5-7 8-7s8 3 8 7" />
           </svg>
+
         </button>
 
+
         {/* SEARCH */}
-<button
-  type="button"
-  aria-label="Search"
-  onClick={() => setSearchOpen(!searchOpen)}
->
-  <svg viewBox="0 0 24 24">
-    <circle cx="10.5" cy="10.5" r="6.5" />
-    <path d="m16 16 5 5" />
-  </svg>
-</button>
+
+        <button
+          type="button"
+          aria-label="Search"
+          onClick={() => {
+            setSearchOpen(!searchOpen);
+            setMenuOpen(false);
+          }}
+        >
+
+          <svg viewBox="0 0 24 24">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m16 16 5 5" />
+          </svg>
+
+        </button>
+
 
         {/* WISHLIST */}
+
         <Link
           to="/wishlist"
           className="wishlist-link"
@@ -160,16 +200,20 @@ function openProduct(id) {
             </svg>
 
             {wishlistCount > 0 && (
+
               <span className="wishlist-count-badge">
                 {wishlistCount}
               </span>
+
             )}
 
           </div>
 
         </Link>
 
+
         {/* CART */}
+
         <Link to="/cart" className="cart-link">
 
           <div className="cart-icon-wrapper">
@@ -181,9 +225,11 @@ function openProduct(id) {
             </svg>
 
             {cartCount > 0 && (
+
               <span className="cart-count-badge">
                 {cartCount}
               </span>
+
             )}
 
           </div>
@@ -192,55 +238,84 @@ function openProduct(id) {
 
       </div>
 
-{/* search work */}
-{/* SEARCH BAR */}
-{searchOpen && (
-  <div className="navbar-search-box">
 
-    <input
-      type="text"
-      placeholder="Search products..."
-      value={searchTerm}
-      onChange={(e) => setSearchTerm(e.target.value)}
-      autoFocus
-    />
+      {/* MOBILE HAMBURGER BUTTON */}
 
-    <button
-      type="button"
-      onClick={() => {
-        setSearchOpen(false);
-        setSearchTerm('');
-      }}
-    >
-      ×
-    </button>
+      <button
+        type="button"
+        className="furniro-menu-toggle"
+        aria-label="Toggle navigation"
+        aria-expanded={menuOpen}
+        onClick={() => {
+          setMenuOpen(!menuOpen);
+          setSearchOpen(false);
+        }}
+      >
 
-    {searchTerm.trim() && (
-      <div className="navbar-search-results">
+        <svg viewBox="0 0 24 24">
 
-        {filteredProducts.length > 0 ? (
+          <path d="M3 6h18M3 12h18M3 18h18" />
 
-          filteredProducts.map((product) => (
-            <button
-              type="button"
-              key={product.id}
-              onClick={() => openProduct(product.id)}
-            >
-              {product.name} - {product.category}
-            </button>
-          ))
+        </svg>
 
-        ) : (
+      </button>
 
-          <p>No products found.</p>
 
-        )}
+      {/* SEARCH BAR */}
 
-      </div>
-    )}
+      {searchOpen && (
 
-  </div>
-)}
+        <div className="navbar-search-box">
+
+          <input
+            type="text"
+            placeholder="Search products..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            autoFocus
+          />
+
+          <button
+            type="button"
+            onClick={() => {
+              setSearchOpen(false);
+              setSearchTerm('');
+            }}
+          >
+            ×
+          </button>
+
+          {searchTerm.trim() && (
+
+            <div className="navbar-search-results">
+
+              {filteredProducts.length > 0 ? (
+
+                filteredProducts.map((product) => (
+
+                  <button
+                    type="button"
+                    key={product.id}
+                    onClick={() => openProduct(product.id)}
+                  >
+                    {product.name} - {product.category}
+                  </button>
+
+                ))
+
+              ) : (
+
+                <p>No products found.</p>
+
+              )}
+
+            </div>
+
+          )}
+
+        </div>
+
+      )}
 
     </header>
 

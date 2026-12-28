@@ -56,7 +56,7 @@
   text-decoration: none;
   color: #000000;
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 700;
   transition: color 0.3s ease;
 }
 
@@ -186,6 +186,8 @@
 
   .furniro-icons {
     gap: 18px;
+    /* rignt shift */
+    transform: translateX(15px);
   }
 
   .furniro-logo {
@@ -289,4 +291,176 @@
 .navbar-search-results button:hover {
   background: #faf6ed;
   color: #b88e2f;
+}
+
+
+
+
+/* HAMBURGER HIDDEN ON DESKTOP */
+
+.furniro-menu-toggle {
+  display: none;
+}
+
+/* MOBILE NAVBAR */
+
+@media (max-width: 768px) {
+
+  .furniro-header {
+    position: relative;
+    width: 100%;
+    min-height: 65px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-sizing: border-box;
+  }
+
+  /* LOGO */
+
+  .furniro-logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 5px;
+  }
+
+  .furniro-logo img {
+    width: 65px;
+    height: 35px;
+    object-fit: contain;
+  }
+
+  .furniro-logo span {
+    font-size: 24px;
+  }
+
+  /* ICONS */
+
+  .furniro-icons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 13px;
+  }
+
+  .furniro-icons button,
+  .wishlist-link,
+  .cart-link {
+    width: 25px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .furniro-icons button svg,
+  .wishlist-icon-wrapper svg,
+  .cart-icon-wrapper svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  /* HAMBURGER */
+
+  .furniro-menu-toggle {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 34px;
+    padding: 3px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .furniro-menu-toggle svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: #000;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  /* NAVIGATION DROPDOWN */
+
+  .furniro-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 0;
+    background: #fff;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.10);
+    z-index: 1100;
+  }
+
+  .furniro-nav.menu-open {
+    display: flex;
+  }
+
+  .furniro-nav a {
+    display: block;
+    padding: 13px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    border-bottom: 1px solid #f1f1f1;
+  }
+
+  .furniro-nav a:last-child {
+    border-bottom: none;
+  }
+
+  /* SEARCH */
+
+  .navbar-search-box {
+    top: calc(100% + 5px);
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-width: none;
+    box-sizing: border-box;
+  }
+
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+  .furniro-header {
+    padding-left: 9px;
+    padding-right: 9px;
+    gap: 5px;
+  }
+
+  .furniro-logo img {
+    width: 53px;
+  }
+
+  .furniro-logo span {
+    font-size: 21px;
+  }
+
+  .furniro-icons {
+    gap: 9px;
+  }
+
+  .furniro-menu-toggle {
+    width: 27px;
+  }
+
 }
