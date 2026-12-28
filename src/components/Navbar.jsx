@@ -148,6 +148,50 @@ function Navbar() {
           Contact
         </Link>
 
+{/* additional options */}
+
+        {/* MOBILE MENU EXTRA OPTIONS */}
+        <div className="mobile-menu-actions">
+
+          <Link to="/profile" onClick={closeMenu}>
+            <span>♙</span>
+            Profile
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => {
+              setSearchOpen(true);
+              setMenuOpen(false);
+            }}
+          >
+            <span>⌕</span>
+            Search
+          </button>
+
+          <Link to="/wishlist" onClick={closeMenu}>
+            <span>♡</span>
+            Wishlist
+            {wishlistCount > 0 && (
+              <span className="mobile-menu-count">
+                {wishlistCount}
+              </span>
+            )}
+          </Link>
+
+          <Link to="/cart" onClick={closeMenu}>
+            <span>🛒</span>
+            Cart
+            {cartCount > 0 && (
+              <span className="mobile-menu-count">
+                {cartCount}
+              </span>
+            )}
+          </Link>
+
+        </div>
+ss
+
       </nav>
 
 
