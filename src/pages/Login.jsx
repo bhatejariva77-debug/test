@@ -6,7 +6,7 @@ import './Login.css';
 function Login() {
 
   const [isSignup, setIsSignup] = useState(false);
-  const [formData, setFormData] = useState({S
+  const [formData, setFormData] = useState({
     name: '',
     email: '',
     password: ''
