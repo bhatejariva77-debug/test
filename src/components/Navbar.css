@@ -207,9 +207,16 @@
     gap: 15px;
     padding: 15px 4%;
   }
-
+/* 
   .furniro-logo {
-    font-size: 24px;
+    font-size: 24px; */
+
+    .furniro-logo {
+  font-size: 30px;
+  font-weight: 700;
+  color: #000;
+  text-decoration: none;
+  font-family: Georgia, serif;
   }
 
   .furniro-nav {

@@ -109,12 +109,12 @@ function Navbar() {
         onClick={closeMenu}
       >
 
-        <img
+        {/* <img
           src="https://furniro.archisacademy.com/assets/logo-eeab7dd6.svg"
           alt="Furniro Logo"
           width="120"
           height="45"
-        />
+        /> */}
 
         <span>Furniro</span>
 
