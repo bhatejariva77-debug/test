@@ -8,10 +8,12 @@ import Products from './components/Products';
 import Inspiration from './components/Inspiration';
 import Gallery from './components/Gallery';
 import Footer from './components/Footer';
-import NetworkGuard from './components/NetworkGuard';
+import NetworkGuard from './components/NetworkGuard'
 
 import ProductDetails from './pages/ProductDetails.jsx';
 import Cart from './pages/Cart.jsx';
+import Login from './pages/Login.jsx';
+
 
 
 // HOME PAGE
@@ -161,16 +163,16 @@ function App() {
 
           <Route path="/orders" element={<Orders />} />
 
-          <Route path="/login" element={
-            <>
-              <Navbar />
-              <div className="container py-5">
-                <h2>Login / Sign Up</h2>
-                <p>Furniro account login page coming next.</p>
-              </div>
-              <Footer />
-            </>
-          } />
+          <Route
+  path="/login"
+  element={
+    <>
+      <Navbar />
+      <Login />
+      <Footer />
+    </>
+  }
+/>
 
         </Routes>
 
