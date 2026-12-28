@@ -11,6 +11,7 @@ function Navbar() {
   const [wishlistCount, setWishlistCount] = useState(0);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+  const [profileOpen, setProfileOpen] = useState(false);
 
   // MOBILE MENU STATE
   const [menuOpen, setMenuOpen] = useState(false);
@@ -154,16 +155,79 @@ function Navbar() {
 
       <div className="furniro-icons">
 
-        {/* PROFILE */}
+       
+{/* PROFILE */}
 
-        <button type="button" aria-label="Profile">
+<div className="profile-dropdown-wrapper">
 
-          <svg viewBox="0 0 24 24">
-            <circle cx="12" cy="8" r="4" />
-            <path d="M4 21c0-4 3.5-7 8-7s8 3 8 7" />
-          </svg>
+  <button
+    type="button"
+    aria-label="Profile"
+    className="profile-icon-btn"
+    onClick={() => {
+      setProfileOpen(!profileOpen);
+      setSearchOpen(false);
+      setMenuOpen(false);
+    }}
+  >
 
-        </button>
+    <svg viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4 3.5-7 8-7s8 3 8 7" />
+    </svg>
+
+  </button>
+
+  {profileOpen && (
+
+    <div className="profile-dropdown">
+
+      <div className="profile-dropdown-heading">
+        <h5>Welcome to Furniro!</h5>
+        <p>Manage your account and orders.</p>
+      </div>
+
+      <Link
+        to="/login"
+        onClick={() => setProfileOpen(false)}
+      >
+        <span>↪</span> Login / Sign Up
+      </Link>
+
+      <Link
+        to="/profile"
+        onClick={() => setProfileOpen(false)}
+      >
+        <span>♙</span> My Profile
+      </Link>
+
+      <Link
+        to="/orders"
+        onClick={() => setProfileOpen(false)}
+      >
+        <span>▤</span> My Orders
+      </Link>
+
+      <Link
+        to="/wishlist"
+        onClick={() => setProfileOpen(false)}
+      >
+        <span>♡</span> My Wishlist
+      </Link>
+
+      <Link
+        to="/cart"
+        onClick={() => setProfileOpen(false)}
+      >
+        <span>🛒</span> My Cart
+      </Link>
+
+    </div>
+
+  )}
+
+</div>
+
 
 
         {/* SEARCH */}

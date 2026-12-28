@@ -76,6 +76,34 @@ function Contact() {
   );
 }
 
+// PROFILE PAGE
+function Profile() {
+  return (
+    <>
+      <Navbar />
+      <div className="container py-5">
+        <h2>My Profile</h2>
+        <p>Your account information will appear here.</p>
+      </div>
+      <Footer />
+    </>
+  );
+}
+
+// ORDERS PAGE
+function Orders() {
+  return (
+    <>
+      <Navbar />
+      <div className="container py-5">
+        <h2>My Orders</h2>
+        <p>Your orders will appear here.</p>
+      </div>
+      <Footer />
+    </>
+  );
+}
+
 
 // MAIN APP
 function App() {
@@ -124,6 +152,25 @@ function App() {
     </>
   }
 />
+
+ {/* <Route path="/about" element={<About />} />
+
+          <Route path="/contact" element={<Contact />} /> */}
+
+          <Route path="/profile" element={<Profile />} />
+
+          <Route path="/orders" element={<Orders />} />
+
+          <Route path="/login" element={
+            <>
+              <Navbar />
+              <div className="container py-5">
+                <h2>Login / Sign Up</h2>
+                <p>Furniro account login page coming next.</p>
+              </div>
+              <Footer />
+            </>
+          } />
 
         </Routes>
 
