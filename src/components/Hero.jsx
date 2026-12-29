@@ -25,7 +25,7 @@ const Hero = () => {
           nec ullamcorper mattis.
         </p>
 
-        <button
+       <button
   className="hero-btn"
   onClick={() => {
     document.getElementById('shop')?.scrollIntoView({
@@ -35,6 +35,7 @@ const Hero = () => {
 >
   BUY NOW
 </button>
+
       </div>
     </section>
   );
