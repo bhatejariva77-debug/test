@@ -99,7 +99,12 @@ console.log("Current file:", import.meta.url);
           );
 
           return (
-            <div className="product-card" key={product.id}>
+<Link
+  to={`/product/${product.id}`}
+  className="product-card"
+  key={product.id}
+  style={{ textDecoration: 'none', color: 'inherit' }}
+>
 
               <div className="product-image">
 
@@ -115,32 +120,44 @@ console.log("Current file:", import.meta.url);
 
                 <div className="product-overlay">
 
-                  <button
-                    className="cart-btn"
-                    onClick={() => handleAddToCart(product)}
-                  >
-                    Add to Cart
-                  </button>
+                  
+                   <button
+  className="cart-btn"
+  onClick={(e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    handleAddToCart(product);
+  }}
+>
+  Add to Cart
+</button>
 
                   <div className="product-actions">
-
-                    <button
-                      type="button"
-                      onClick={() => handleShare(product)}
-                    >
-                      Share
-                    </button>
+<button
+  type="button"
+  onClick={(e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    handleShare(product);
+  }}
+>
+  Share
+</button>
 
                     <button type="button">
                       Compare
                     </button>
 
                     <button
-                      type="button"
-                      onClick={() => handleWishlist(product)}
-                    >
-                      {isWishlisted ? '♥ Liked' : '♡ Like'}
-                    </button>
+  type="button"
+  onClick={(e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    handleWishlist(product);
+  }}
+>
+  {isWishlisted ? '♥ Liked' : '♡ Like'}
+</button>
 
                   </div>
 
@@ -171,7 +188,7 @@ console.log("Current file:", import.meta.url);
 
               </div>
 
-            </div>
+            </Link>
           );
         })}
 
