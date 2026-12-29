@@ -1,7 +1,11 @@
 
+import { useNavigate } from 'react-router-dom';
 import './Hero.css';
 
 const Hero = () => {
+
+  const navigate = useNavigate();
+
   return (
     <section className="hero-section" id="home">
 
@@ -21,12 +25,17 @@ const Hero = () => {
           nec ullamcorper mattis.
         </p>
 
-        <button className="hero-btn">
-          BUY NOW
-        </button>
-
+        <button
+  className="hero-btn"
+  onClick={() => {
+    document.getElementById('shop')?.scrollIntoView({
+      behavior: 'smooth'
+    });
+  }}
+>
+  BUY NOW
+</button>
       </div>
-
     </section>
   );
 };
