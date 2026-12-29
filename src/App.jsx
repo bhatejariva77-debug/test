@@ -35,104 +35,77 @@ function Home() {
 
 
 
+
 function About() {
   return (
     <>
       <Navbar />
 
       {/* ABOUT BANNER */}
-      <div className="text-center bg-light py-5">
-        <h1 className="display-4 fw-bold mb-3">
-          About Furniro
-        </h1>
-        <p className="text-muted fs-5 mb-0">
-          Making Your Home Beautiful & Comfortable
-        </p>
-      </div>
+      <section className="about-banner">
+        <h1>About Furniro</h1>
+        <p>Making Your Home Beautiful & Comfortable</p>
+      </section>
 
       {/* FULL WIDTH IMAGE */}
-      <div className="w-100 overflow-hidden">
+      <div className="about-image">
         <img
           src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1800"
           alt="Furniro Interior"
-          className="w-100"
-          style={{
-            height: "500px",
-            objectFit: "cover",
-            objectPosition: "center"
-          }}
         />
       </div>
 
       {/* ABOUT CONTENT */}
-      <section className="container py-5">
-        <div className="row justify-content-center">
-          <div className="col-lg-10 text-center py-4">
+      <section className="about-content">
+        <div className="about-text">
+          <h2>Welcome to Furniro</h2>
 
-            <h2 className="fw-bold mb-4">
-              Welcome to Furniro
-            </h2>
+          <p>
+            At Furniro, we believe that furniture is more than
+            just a part of your home. It reflects your personality
+            and lifestyle.
+          </p>
 
-            <p className="text-muted fs-5 lh-lg mb-4">
-              At Furniro, we believe that furniture is more
-              than just a part of your home. It reflects your
-              personality and lifestyle.
-            </p>
-
-            <p className="text-muted fs-5 lh-lg mb-0">
-              We create beautiful, stylish and comfortable
-              furniture designed to make every space special.
-              Our goal is to bring quality and elegance into
-              every home.
-            </p>
-
-          </div>
+          <p>
+            We create beautiful, stylish and comfortable furniture
+            designed to make every space special. Our goal is to
+            bring quality and elegance into every home.
+          </p>
         </div>
       </section>
 
       {/* WHY CHOOSE US */}
-      <section className="bg-light py-5">
-        <div className="container py-4">
+      <section className="about-values">
+        <div className="about-values-heading">
+          <h2>Why Choose Furniro?</h2>
+          <p>
+            We focus on quality, comfort and customer satisfaction.
+          </p>
+        </div>
 
-          <div className="text-center mb-5">
-            <h2 className="fw-bold mb-3">
-              Why Choose Furniro?
-            </h2>
-            <p className="text-muted fs-5">
-              We focus on quality, comfort and customer satisfaction.
+        <div className="about-cards">
+
+          <div className="about-card">
+            <h4>Quality</h4>
+            <p>
+              Premium quality furniture made for everyday living.
             </p>
           </div>
 
-          <div className="row g-4">
-
-            <div className="col-md-4">
-              <div className="bg-white rounded-3 shadow-sm p-5 text-center h-100">
-                <h4 className="fw-bold mb-3">Quality</h4>
-                <p className="text-muted lh-lg mb-0">
-                  Premium quality furniture made for everyday living.
-                </p>
-              </div>
-            </div>
-
-            <div className="col-md-4">
-              <div className="bg-white rounded-3 shadow-sm p-5 text-center h-100">
-                <h4 className="fw-bold mb-3">Comfort</h4>
-                <p className="text-muted lh-lg mb-0">
-                  Comfortable designs that make your home feel special.
-                </p>
-              </div>
-            </div>
-
-            <div className="col-md-4">
-              <div className="bg-white rounded-3 shadow-sm p-5 text-center h-100">
-                <h4 className="fw-bold mb-3">Style</h4>
-                <p className="text-muted lh-lg mb-0">
-                  Modern furniture to match your lifestyle.
-                </p>
-              </div>
-            </div>
-
+          <div className="about-card">
+            <h4>Comfort</h4>
+            <p>
+              Comfortable designs that make your home feel special.
+            </p>
           </div>
+
+          <div className="about-card">
+            <h4>Style</h4>
+            <p>
+              Modern furniture to match your lifestyle.
+            </p>
+          </div>
+
         </div>
       </section>
 
