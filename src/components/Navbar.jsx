@@ -73,31 +73,13 @@ function Navbar() {
 
   }
 
-  // SHOP NAVIGATION
-  function goToShop() {
+function goToShop() {
+  setMenuOpen(false);
+  setProfileOpen(false);
+  setSearchOpen(false);
 
-    closeMenu();
-
-    if (location.pathname !== '/') {
-
-      navigate('/');
-
-      setTimeout(() => {
-        document.getElementById('shop')?.scrollIntoView({
-          behavior: 'smooth'
-        });
-      }, 150);
-
-    } else {
-
-      document.getElementById('shop')?.scrollIntoView({
-        behavior: 'smooth'
-      });
-
-    }
-
-  }
-
+  navigate('/shop');
+}
   return (
 
     <header className="furniro-header">
@@ -227,6 +209,8 @@ function Navbar() {
       </span>
     )}
   </Link>
+
+
 
 </div>
 

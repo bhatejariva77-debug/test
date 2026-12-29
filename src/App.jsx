@@ -14,6 +14,7 @@ import ProductDetails from './pages/ProductDetails.jsx';
 import Cart from './pages/Cart.jsx';
 import Login from './pages/Login.jsx';
 import "./pages/Orders.css";
+import Shop from './pages/Shop.jsx';
 
 
 // HOME PAGE
@@ -227,6 +228,8 @@ function App() {
           <Route path="/profile" element={<Profile />} />
 
           <Route path="/orders" element={<Orders />} />
+
+          <Route path="/shop" element={<Shop />} />
 
           <Route
   path="/login"
