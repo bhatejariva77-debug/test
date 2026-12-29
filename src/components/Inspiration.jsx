@@ -1,7 +1,8 @@
-
+import { useNavigate } from 'react-router-dom';
 import './Inspiration.css';
 
 function Inspiration() {
+  const navigate = useNavigate();
 
   return (
     <section className="inspiration-section">
@@ -14,7 +15,11 @@ function Inspiration() {
           room prototypes for you.
         </p>
 
-        <button>Explore More</button>
+        <button
+  onClick={() => navigate('/shop')}
+>
+  Explore More
+</button>
       </div>
 
       <div className="inspiration-image">
