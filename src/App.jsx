@@ -33,30 +33,111 @@ function Home() {
 }
 
 
-// ABOUT PAGE
+
 function About() {
   return (
     <>
       <Navbar />
 
-      <div className="container py-5">
-        <h1 className="mb-4">About Furniro</h1>
+      {/* ABOUT HERO */}
+      <section className="bg-light py-5">
+        <div className="container text-center py-5">
+          <h1 className="display-4 fw-bold mb-3">
+            About Furniro
+          </h1>
 
-        <p>
-          Welcome to Furniro! We create beautiful and
-          comfortable furniture for modern homes.
-        </p>
+          <p className="text-muted fs-5 mb-0">
+            Making Your Home Beautiful & Comfortable
+          </p>
+        </div>
+      </section>
 
-        <p>
-          Our goal is to make every home stylish,
-          comfortable and beautiful.
-        </p>
-      </div>
+      {/* ABOUT CONTENT */}
+      <section className="container py-5">
+        <div className="row align-items-center g-5">
+
+          <div className="col-lg-6">
+            <img
+              src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900"
+              alt="Beautiful Furniro interior"
+              className="img-fluid rounded shadow-sm"
+            />
+          </div>
+
+          <div className="col-lg-6">
+            <span className="text-secondary fw-semibold">
+              OUR STORY
+            </span>
+
+            <h2 className="fw-bold mt-2 mb-4">
+              Welcome to Furniro
+            </h2>
+
+            <p className="text-muted lh-lg">
+              At Furniro, we believe that furniture is more
+              than just a part of your home. It reflects your
+              personality and lifestyle.
+            </p>
+
+            <p className="text-muted lh-lg">
+              We create beautiful, stylish and comfortable
+              furniture designed to make every space special.
+              Our goal is to bring quality and elegance into
+              every home.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      {/* OUR VALUES */}
+      <section className="bg-light py-5">
+        <div className="container text-center py-4">
+
+          <h2 className="fw-bold mb-2">Why Choose Furniro?</h2>
+
+          <p className="text-muted mb-5">
+            We focus on quality, comfort and customer satisfaction.
+          </p>
+
+          <div className="row g-4">
+
+            <div className="col-md-4">
+              <div className="bg-white rounded shadow-sm p-4 h-100">
+                <h4 className="fw-bold mb-3">Quality</h4>
+                <p className="text-muted mb-0">
+                  Premium quality furniture made for everyday living.
+                </p>
+              </div>
+            </div>
+
+            <div className="col-md-4">
+              <div className="bg-white rounded shadow-sm p-4 h-100">
+                <h4 className="fw-bold mb-3">Comfort</h4>
+                <p className="text-muted mb-0">
+                  Comfortable designs that make your home feel special.
+                </p>
+              </div>
+            </div>
+
+            <div className="col-md-4">
+              <div className="bg-white rounded shadow-sm p-4 h-100">
+                <h4 className="fw-bold mb-3">Style</h4>
+                <p className="text-muted mb-0">
+                  Modern furniture to match your lifestyle.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
 
       <Footer />
     </>
   );
 }
+
 
 
 // CONTACT PAGE
