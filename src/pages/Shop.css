@@ -361,3 +361,49 @@
     padding: 35px 8%;
   }
 }
+
+
+/* icons add */
+.shop-benefits {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  padding: 45px 5%;
+  background: #faf3ea;
+}
+
+.shop-benefits > div {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.shop-benefits i {
+  font-size: 42px;
+  color: #b88e2f;
+  min-width: 45px;
+}
+
+.shop-benefits h4 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.shop-benefits p {
+  color: #898989;
+  font-size: 14px;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .shop-benefits {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .shop-benefits {
+    grid-template-columns: 1fr;
+  }
+}
