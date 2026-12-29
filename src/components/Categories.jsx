@@ -1,4 +1,4 @@
-
+import { Link } from 'react-router-dom';
 import './Categories.css';
 
 const Categories = () => {
@@ -29,21 +29,18 @@ const Categories = () => {
       </div>
 
       <div className="range-container">
-
-        {categories.map((category) => (
-          <div className="range-card" key={category.name}>
-
-            <img
-              src={category.image}
-              alt={category.name}
-            />
-
-            <h3>{category.name}</h3>
-
-          </div>
-        ))}
-
-      </div>
+  {categories.map((category) => (
+    <Link
+      to={`/shop?category=${category.name.toLowerCase()}`}
+      className="range-card"
+      key={category.name}
+    >
+      <img src={category.image} alt={category.name} />
+      <h3>{category.name}</h3>
+    </Link>
+  ))}
+</div>
+    
 
     </section>
   );

@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { productData } from '../Data/ProductData.jsx';
 import { addToCart } from '../utils/cart';
 import Navbar from '../components/Navbar.jsx';
@@ -11,8 +11,10 @@ function Shop() {
   const [wishlist, setWishlist] = useState([]);
   const [compared, setCompared] = useState([]);
   const [showFilters, setShowFilters] = useState(false);
-  const [category, setCategory] = useState('All');
   const [sortBy, setSortBy] = useState('default');
+  const [searchParams, setSearchParams] = useSearchParams();
+
+const category = searchParams.get('category') || 'All';
 
   useEffect(() => {
     function updateWishlist() {
@@ -30,25 +32,17 @@ function Shop() {
     };
   }, []);
 
-  function getProductType(product) {
-    const value = product.category.toLowerCase();
-
-    if (value.includes('chair')) return 'Chairs';
-    if (value.includes('sofa')) return 'Sofas';
-    if (value.includes('table')) return 'Tables';
-    return 'Decor';
-  }
 
   const filteredProducts = productData
-    .filter((product) => {
-      return category === 'All' || getProductType(product) === category;
-    })
-    .sort((a, b) => {
-      if (sortBy === 'low') return a.price - b.price;
-      if (sortBy === 'high') return b.price - a.price;
-      if (sortBy === 'name') return a.name.localeCompare(b.name);
-      return a.id - b.id;
-    });
+  .filter((product) => {
+    return category === 'All' || product.room === category;
+  })
+  .sort((a, b) => {
+    if (sortBy === 'low') return a.price - b.price;
+    if (sortBy === 'high') return b.price - a.price;
+    if (sortBy === 'name') return a.name.localeCompare(b.name);
+    return a.id - b.id;
+  });
 
   function handleAddToCart(product) {
     addToCart(product);
@@ -144,11 +138,17 @@ function Shop() {
         <div className="shop-filter-panel">
           <h3>Categories</h3>
 
-          {['All', 'Chairs', 'Sofas', 'Tables', 'Decor'].map((item) => (
+          {['All', 'dining', 'living', 'bedroom'].map((item) => (
             <button
               key={item}
               className={category === item ? 'active' : ''}
-              onClick={() => setCategory(item)}
+             onClick={() => {
+  if (item === 'All') {
+    setSearchParams({});
+  } else {
+    setSearchParams({ category: item });
+  }
+}}
             >
               {item}
             </button>
