@@ -4,11 +4,15 @@ import { useParams, Link } from "react-router-dom";
 import { productData } from "../Data/ProductData";
 import { addToCart } from "../utils/cart";
 import "./ProductDetails.css";
+import { useEffect } from 'react';
 
 function ProductDetails() {
 
-  // Get Product ID from URL
+  // Get Product ID from URL  
   const { id } = useParams();
+  useEffect(() => {
+  window.scrollTo(0, 0);
+}, [id]);
 
   // Find Product
   const product = productData.find(
