@@ -27,12 +27,7 @@ const Hero = () => {
 
     <button
   className="hero-btn"
-  onClick={() => {
-    document.getElementById('shop')?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    });
-  }}
+  onClick={() => navigate('/shop')}
 >
   BUY NOW
 </button>
