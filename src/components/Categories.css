@@ -170,3 +170,13 @@
 .range-card img {
   border-radius: 18px;
 }
+
+/* underline remove */
+.range-card {
+  text-decoration: none !important;
+  color: inherit;
+}
+
+.range-card h3 {
+  text-decoration: none !important;
+}
