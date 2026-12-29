@@ -25,11 +25,12 @@ const Hero = () => {
           nec ullamcorper mattis.
         </p>
 
-       <button
+    <button
   className="hero-btn"
   onClick={() => {
     document.getElementById('shop')?.scrollIntoView({
-      behavior: 'smooth'
+      behavior: 'smooth',
+      block: 'start'
     });
   }}
 >
